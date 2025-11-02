@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Document</title>
+      <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo-section">
+      <img src="logo.png" alt="Company Logo" class="logo">
+      <span class="company-name">TechCorp</span>
+    </div>
+    <div class = "user-info">
+      <p>user info</p>
+    </div>
+    <div class="action-section">
+      <button class="subscribe-btn">Buy Subscription</button>
+    </div>
+  </header>
+
+  <span class="button-group">
+    <button class="toggle-btn active" onclick="window.location.href='index.html'" id="btn1"><span class = "button-txt">Home</span></button>
+    <button class="toggle-btn " onclick="window.location.href='imp.html'"id="btn2"><span class = "button-txt">Next</span></button>
+  </span>
+
+  <div class="search-container">
+<div class="serach-text">
+  <p class="txt-one">
+    <b>Browse Available Files</b><br>
+    Search and download files shared by other users
+    <br>
+  </p>
+</div>
+
+  <span>
+    <input type="text" placeholder="Search here..." class="search-box">
+  </span>
+  
+  </div>
+    <div class = "file-grid">
+      
+    <div class="file-card">
+      <div class="file-header">
+        <span class="file-icon">📁</span>
+        <div>
+          <h3>React Course Materials</h3>
+          <p>890 MB</p>
+        </div>
+      </div>
+      <div class="file-meta">
+        <span>👤 Alice Smith</span>
+        <span class="tag">user456</span>
+      </div>
+      <div class="file-progress">
+        <span>⏱️ 17h 16m</span>
+        <div class="progress-bar">
+          <div class="progress" style="width:70%;"></div>
+        </div>
+      </div>
+      <button class="download-btn">⬇️ Download</button>
+    </div>
+
+        <div class="file-card">
+      <div class="file-header">
+        <span class="file-icon">📁</span>
+        <div>
+          <h3>Machine learning Course Materials</h3>
+          <p>1 GB</p>
+        </div>
+      </div>
+      <div class="file-meta">
+        <span>👤 Madhav</span>
+        <span class="tag">user123</span>
+      </div>
+      <div class="file-progress">
+        <span>⏱️ 24h 16m</span>
+        <div class="progress-bar">
+          <div class="progress" style="width:70%;"></div>
+        </div>
+      </div>
+      <button class="download-btn">⬇️ Download</button>
+    </div>
+    </div>
+</body>
+</html>

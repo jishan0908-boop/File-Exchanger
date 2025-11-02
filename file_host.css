@@ -1,0 +1,290 @@
+body{
+    background-color: #e8f0ff;
+}
+
+.navbar{
+  display: flex;               
+  justify-content: space-between;/* push one to left, one to right */
+  align-items: center;           /* vertical alignment */
+  padding: 10px 20px;
+  background-color:white;
+  height: 20%;
+  border: 3px solid rgb(206, 192, 192);
+  border-radius: 10px;
+}
+
+.user-info{
+    margin-left: auto;
+    margin-right: 10px;
+    width: 85px;
+}
+
+.subscribe-btn{
+    border: 2px solid black;
+    border-radius: 10px;
+    height: 35px;
+    width: 12pc;
+
+}
+.subscribe-btn:hover{
+   transform: translateY(-3px);
+  box-shadow: 0 4px 15px rgba(27, 22, 22, 0.1);
+  background-color: #e0d5d5;
+}
+.button-group {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  background-color: #e0d5d5;
+  margin-left: 26%;
+  margin-right: 26%;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  height: 50px;
+  border-radius: 20px; 
+  width: 30pc;
+  height: 3pc;
+
+}
+
+
+.toggle-btn {
+  border: none;
+  background-color: #e0d5d5;
+  padding: 12px 40px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border-radius: 20px;
+  height: 2pc;
+  width: 14pc;
+}
+
+.toggle-btn:first-child {
+  border-top-left-radius: 25px;
+  border-bottom-left-radius: 25px;
+}
+
+.toggle-btn:last-child {
+  border-top-right-radius: 25px;
+  border-bottom-right-radius: 25px;
+}
+
+.toggle-btn.active {
+  background: #fffdfd;
+}
+.button-txt{
+    margin-bottom: 50px;
+}
+.host-area{
+    display: flex;
+    justify-content: space-between;
+    border: 2px solid black;
+    margin-top: 20px;
+    background-color:white ;
+    border-radius: 10px;
+    height: 6pc;
+}
+.host-area:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.text-area{
+    margin-top: 10px;
+    margin-left: 10px;
+    font-size: 16px;
+}
+.host-btn{
+    margin-top: 30px;
+    margin-right: 20px;
+    margin-bottom: -5px;
+}
+
+.hbtn{
+    height: 2.5pc;
+    width: 7.5pc;
+    background-color: black;
+    color: white;
+    border: none;
+    border-radius: 10px;
+}
+
+
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background-color: #fff8e6;
+  border: 1px solid #f7d97c;
+  border-radius: 10px;
+  padding: 16px 24px;
+  margin-top: 20px;
+  height: 4.5pc;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+.banner:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.banner-icon {
+  font-size: 22px;
+  color: #f4b400;
+}
+
+.banner-text h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+}
+
+.banner-text p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: #555;
+}
+
+.upgrade-btn {
+  margin-left: auto;
+  background-color: white;
+  color: #000;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-weight: 600;
+  cursor: pointer;
+  height: 2.6pc;
+  transition: all 0.2s ease;
+}
+
+.upgrade-btn:hover {
+  background-color: #f3f3f2;
+  color: rgb(17, 16, 16);
+  border-color: #dbd9d5;
+}
+
+.upload-content{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+}
+.download-card:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.download-card {
+  background-color: white;
+  border: 1px solid #e0e6ef;
+  border-radius: 12px;
+  width: auto;
+  padding: 20px;
+  margin-top: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.file-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.file-icon {
+  font-size: 32px;
+  margin-right: 10px;
+}
+
+.file-text {
+  flex-grow: 1;
+}
+
+.file-text h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #222;
+}
+
+.file-text p {
+  margin: 2px 0;
+  color: #666;
+  font-size: 13px;
+}
+
+.downloads {
+  display: inline-block;
+  background-color: #eef2f5;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: #333;
+}
+
+.buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.details-btn,
+.stop-btn {
+  border: none;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.details-btn {
+  background-color: #f5f7fa;
+  color: #222;
+}
+
+.details-btn:hover {
+  background-color: #e0e6ef;
+}
+
+.stop-btn {
+  background-color: #e63946;
+  color: white;
+}
+
+.stop-btn:hover {
+  background-color: #c72e3a;
+}
+
+.progress-section {
+  margin-top: 15px;
+}
+
+.timer {
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.progress-bar {
+  background-color: #e3e3e3;
+  height: 8px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress {
+  background-color: #2d2d2d;
+  width: 40%; /* progress level */
+  height: 100%;
+  border-radius: 10px;
+}
+
+.user-id {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #555;
+}
+
+.user-id span {
+  color: #0077cc;
+  font-weight: 500;
+}
