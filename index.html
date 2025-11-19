@@ -3,9 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <title>Document</title>
-      <link rel="stylesheet" href="style.css">
+    <title>File Exchange - Home</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="navbar">
@@ -13,36 +12,33 @@
       <img src="logo.png" alt="Company Logo" class="logo">
       <span class="company-name">TechCorp</span>
     </div>
-    <div class = "user-info">
+    <div class="user-info">
       <p>user info</p>
     </div>
     <div class="action-section">
-      <button class="subscribe-btn">Buy Subscription</button>
+      <button class="subscribe-btn" onclick="openPlanModal()">Buy Subscription</button>
     </div>
   </header>
 
   <span class="button-group">
-    <button class="toggle-btn active" onclick="window.location.href='index.html'" id="btn1"><span class = "button-txt">Home</span></button>
-    <button class="toggle-btn " onclick="window.location.href='imp.html'"id="btn2"><span class = "button-txt">Next</span></button>
+    <button class="toggle-btn active" onclick="window.location.href='index.html'" id="btn1"><span class="button-txt">Home</span></button>
+    <button class="toggle-btn" onclick="window.location.href='imp.html'" id="btn2"><span class="button-txt">Next</span></button>
   </span>
 
   <div class="search-container">
-<div class="serach-text">
-  <p class="txt-one">
-    <b>Browse Available Files</b><br>
-    Search and download files shared by other users
-    <br>
-  </p>
-</div>
-
-  <span>
-    <input type="text" placeholder="Search here..." class="search-box">
-  </span>
-  
+    <div class="serach-text">
+      <p class="txt-one">
+        <b>Browse Available Files</b><br>
+        Search and download files shared by other users
+      </p>
+    </div>
+    <span>
+      <input type="text" placeholder="Search here..." class="search-box" id="searchBox" onkeyup="searchFiles()">
+    </span>
   </div>
-    <div class = "file-grid">
-      
-    <div class="file-card">
+
+  <div class="file-grid" id="fileGrid">
+    <div class="file-card" data-filename="react course materials">
       <div class="file-header">
         <span class="file-icon">📁</span>
         <div>
@@ -63,11 +59,11 @@
       <button class="download-btn">⬇️ Download</button>
     </div>
 
-        <div class="file-card">
+    <div class="file-card" data-filename="machine learning course materials">
       <div class="file-header">
         <span class="file-icon">📁</span>
         <div>
-          <h3>Machine learning Course Materials</h3>
+          <h3>Machine Learning Course Materials</h3>
           <p>1 GB</p>
         </div>
       </div>
@@ -83,6 +79,76 @@
       </div>
       <button class="download-btn">⬇️ Download</button>
     </div>
+  </div>
+
+  <div class="modal" id="planModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Choose Your Plan</h2>
+        <span class="close" onclick="closePlanModal()">&times;</span>
+      </div>
+      <p>Extend your hosting time limits and unlock premium features</p>
+
+      <div class="plan-container">
+        <div class="plan">
+          <h3>Free Plan</h3>
+          <p>Perfect for casual sharing</p>
+          <h2>$0<span>/month</span></h2>
+          <ul>
+            <li>24-hour hosting limit</li>
+            <li>Up to 5 active files</li>
+            <li>Basic download tracking</li>
+            <li>1 GB max file size</li>
+          </ul>
+          <a class="subscribe-btn-modal current">Current Plan</a>
+        </div>
+
+        <div class="plan premium">
+          <h3>Premium Plan</h3>
+          <p>For power users</p>
+          <h2>$9.99<span>/month</span></h2>
+          <ul>
+            <li>7-day hosting limit</li>
+            <li>Unlimited active files</li>
+            <li>Advanced analytics</li>
+            <li>10 GB max file size</li>
+            <li>Priority support</li>
+          </ul>
+          <a class="subscribe-btn-modal premium-btn">⚡ Subscribe Now</a>
+        </div>
+      </div>
     </div>
+  </div>
+
+  <script>
+    function searchFiles() {
+      const searchTerm = document.getElementById('searchBox').value.toLowerCase();
+      const fileCards = document.querySelectorAll('.file-card');
+      
+      fileCards.forEach(card => {
+        const fileName = card.getAttribute('data-filename').toLowerCase();
+        if (fileName.includes(searchTerm)) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function openPlanModal() {
+      document.getElementById('planModal').style.display = 'flex';
+    }
+
+    function closePlanModal() {
+      document.getElementById('planModal').style.display = 'none';
+    }
+
+    window.onclick = function(event) {
+      const modal = document.getElementById('planModal');
+      if (event.target == modal) {
+        modal.style.display = 'none';
+      }
+    }
+  </script>
 </body>
 </html>

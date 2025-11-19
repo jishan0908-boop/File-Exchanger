@@ -3,35 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>My Hosted Files</title>
     <link rel="stylesheet" href="file_host.css">
 </head>
 <body>
-    <header class="navbar">
+  <header class="navbar">
     <div class="logo-section">
       <img src="logo.png" alt="Company Logo" class="logo">
       <span class="company-name">TechCorp</span>
     </div>
-    <div class = "user-info">
+    <div class="user-info">
       <p>user info</p>
     </div>
     <div class="action-section">
-      <button class="subscribe-btn" id="openModal" onclick="window.location.href='plan.html?openModal=true'" >Buy Subscription</button>
+      <button class="subscribe-btn" onclick="openPlanModal()">Buy Subscription</button>
     </div>
   </header>
+
   <span class="button-group">
-    <button class="toggle-btn " onclick="window.location.href='index.html'" id="btn1"><span class = "button-txt">Home</span></button>
-    <button class="toggle-btn active" onclick="window.location.href='imp.html'"id="btn2"><span class = "button-txt">Next</span></button>
+    <button class="toggle-btn" onclick="window.location.href='index.html'" id="btn1"><span class="button-txt">Home</span></button>
+    <button class="toggle-btn active" onclick="window.location.href='imp.html'" id="btn2"><span class="button-txt">Next</span></button>
   </span>
 
-  <div class = "host-area">
-    <div class = "text-area">
-        <p><b> My Hosted Files</b>
-        <br> Manage your shared files and view download statistics
-        </p>
+  <div class="host-area">
+    <div class="text-area">
+      <p><b>My Hosted Files</b><br>Manage your shared files and view download statistics</p>
     </div>
-    <div class = "host-btn">
-        <button class = "hbtn"> Host File</button>
+    <div class="host-btn">
+      <button class="hbtn" onclick="openHostModal()">Host File</button>
     </div>
   </div>
 
@@ -41,58 +40,172 @@
       <h3>Free Plan - 24 Hour Limit</h3>
       <p>Upgrade to Premium to extend hosting duration up to 7 days and unlock unlimited active files</p>
     </div>
-    <button class="upgrade-btn">👑 Upgrade to Premium</button>
+    <button class="upgrade-btn" onclick="openPlanModal()">👑 Upgrade to Premium</button>
   </div>
 
-
-  <div class = "upload-content">
-      <div class="download-card">
-    <div class="file-info">
-      <div class="file-icon">📁</div>
-      <div class="file-text">
-        <h3>Design Assets.zip</h3>
-        <p>128 MB</p>
-        <span class="downloads">1 downloads</span>
+  <div class="upload-content">
+    <div class="download-card">
+      <div class="file-info">
+        <div class="file-icon">📁</div>
+        <div class="file-text">
+          <h3>Design Assets.zip</h3>
+          <p>128 MB</p>
+          <span class="downloads">1 downloads</span>
+        </div>
+        <div class="buttons">
+          <button class="details-btn">Details</button>
+          <button class="stop-btn">Stop</button>
+        </div>
       </div>
-      <div class="buttons">
-        <button class="details-btn"> Details</button>
-        <button class="stop-btn"> Stop</button>
+      <div class="progress-section">
+        <div class="timer">⏱ 27m 50s</div>
+        <div class="progress-bar">
+          <div class="progress"></div>
+        </div>
+        <p class="user-id">Your ID: <span>user123</span></p>
       </div>
     </div>
-
-    <div class="progress-section">
-      <div class="timer">⏱ 27m 50s</div>
-      <div class="progress-bar">
-        <div class="progress"></div>
-      </div>
-      <p class="user-id"> Your ID: <span>user123</span></p>
-    </div>
-  </div>
 
     <div class="download-card">
-    <div class="file-info">
-      <div class="file-icon">📁</div>
-      <div class="file-text">
-        <h3>Machine Learning.zip</h3>
-        <p>1 GB</p>
-        <span class="downloads">1 downloads</span>
+      <div class="file-info">
+        <div class="file-icon">📁</div>
+        <div class="file-text">
+          <h3>Machine Learning.zip</h3>
+          <p>1 GB</p>
+          <span class="downloads">1 downloads</span>
+        </div>
+        <div class="buttons">
+          <button class="details-btn">Details</button>
+          <button class="stop-btn">Stop</button>
+        </div>
       </div>
-      <div class="buttons">
-        <button class="details-btn"> Details</button>
-        <button class="stop-btn"> Stop</button>
+      <div class="progress-section">
+        <div class="timer">⏱ 120m 50s</div>
+        <div class="progress-bar">
+          <div class="progress"></div>
+        </div>
+        <p class="user-id">Your ID: <span>user123</span></p>
       </div>
     </div>
+  </div>
 
-    <div class="progress-section">
-      <div class="timer">⏱ 120m 50s</div>
-      <div class="progress-bar">
-        <div class="progress"></div>
+  <div class="modal" id="hostModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Host a New File</h2>
+        <span class="close" onclick="closeHostModal()">&times;</span>
       </div>
-      <p class="user-id"> Your ID: <span>user123</span></p>
+      
+      <form class="host-form">
+        <div class="form-group">
+          <label>File Upload</label>
+          <div class="file-upload-area" onclick="document.getElementById('fileInput').click()">
+            <div class="upload-icon">📁</div>
+            <p>Click to browse or drag and drop your file here</p>
+            <span class="file-limit">Max file size: 1 GB (Free) / 10 GB (Premium)</span>
+          </div>
+          <input type="file" id="fileInput" style="display: none;">
+        </div>
+
+        <div class="form-group">
+          <label>File Description (Optional)</label>
+          <textarea placeholder="Add a description for your file..." rows="3"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Hosting Duration</label>
+          <select>
+            <option>24 Hours (Free Plan)</option>
+            <option disabled>48 Hours (Premium)</option>
+            <option disabled>7 Days (Premium)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>
+            <input type="checkbox"> Make file searchable by other users
+          </label>
+        </div>
+
+        <button type="submit" class="submit-btn">🚀 Start Hosting</button>
+      </form>
     </div>
   </div>
+
+  <div class="modal" id="planModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Choose Your Plan</h2>
+        <span class="close" onclick="closePlanModal()">&times;</span>
+      </div>
+      <p>Extend your hosting time limits and unlock premium features</p>
+
+      <div class="plan-container">
+        <div class="plan">
+          <h3>Free Plan</h3>
+          <p>Perfect for casual sharing</p>
+          <h2>$0<span>/month</span></h2>
+          <ul>
+            <li>24-hour hosting limit</li>
+            <li>Up to 5 active files</li>
+            <li>Basic download tracking</li>
+            <li>1 GB max file size</li>
+          </ul>
+          <a class="subscribe-btn-modal current">Current Plan</a>
+        </div>
+
+        <div class="plan premium">
+          <h3>Premium Plan</h3>
+          <p>For power users</p>
+          <h2>$9.99<span>/month</span></h2>
+          <ul>
+            <li>7-day hosting limit</li>
+            <li>Unlimited active files</li>
+            <li>Advanced analytics</li>
+            <li>10 GB max file size</li>
+            <li>Priority support</li>
+          </ul>
+          <a class="subscribe-btn-modal premium-btn">⚡ Subscribe Now</a>
+        </div>
+      </div>
+    </div>
   </div>
 
+  <script>
+    function openHostModal() {
+      document.getElementById('hostModal').style.display = 'flex';
+    }
 
+    function closeHostModal() {
+      document.getElementById('hostModal').style.display = 'none';
+    }
+
+    function openPlanModal() {
+      document.getElementById('planModal').style.display = 'flex';
+    }
+
+    function closePlanModal() {
+      document.getElementById('planModal').style.display = 'none';
+    }
+
+    window.onclick = function(event) {
+      const hostModal = document.getElementById('hostModal');
+      const planModal = document.getElementById('planModal');
+      
+      if (event.target == hostModal) {
+        hostModal.style.display = 'none';
+      }
+      if (event.target == planModal) {
+        planModal.style.display = 'none';
+      }
+    }
+
+    document.getElementById('fileInput').addEventListener('change', function(e) {
+      if (e.target.files.length > 0) {
+        const fileName = e.target.files[0].name;
+        document.querySelector('.file-upload-area p').textContent = 'Selected: ' + fileName;
+      }
+    });
+  </script>
 </body>
 </html>
