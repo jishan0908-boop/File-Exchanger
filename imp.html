@@ -89,10 +89,11 @@
     </div>
   </div>
 
+  <!-- Host File Modal -->
   <div class="modal" id="hostModal">
     <div class="modal-content">
       <div class="modal-header">
-        <h2>Host a New File</h2>
+        <h2>📤 Host a New File</h2>
         <span class="close" onclick="closeHostModal()">&times;</span>
       </div>
       
@@ -132,6 +133,7 @@
     </div>
   </div>
 
+  <!-- Plan Modal -->
   <div class="modal" id="planModal">
     <div class="modal-content">
       <div class="modal-header">
@@ -146,24 +148,24 @@
           <p>Perfect for casual sharing</p>
           <h2>$0<span>/month</span></h2>
           <ul>
-            <li>24-hour hosting limit</li>
-            <li>Up to 5 active files</li>
-            <li>Basic download tracking</li>
-            <li>1 GB max file size</li>
+            <li>  24-hour hosting limit</li>
+            <li>  Up to 5 active files</li>
+            <li>  Basic download tracking</li>
+            <li>  1 GB max file size</li>
           </ul>
           <a class="subscribe-btn-modal current">Current Plan</a>
         </div>
 
         <div class="plan premium">
-          <h3>Premium Plan</h3>
+          <h3>👑 Premium Plan</h3>
           <p>For power users</p>
           <h2>$9.99<span>/month</span></h2>
           <ul>
-            <li>7-day hosting limit</li>
-            <li>Unlimited active files</li>
-            <li>Advanced analytics</li>
-            <li>10 GB max file size</li>
-            <li>Priority support</li>
+            <li>  7-day hosting limit</li>
+            <li>  Unlimited active files</li>
+            <li>  Advanced analytics</li>
+            <li>  10 GB max file size</li>
+            <li>  Priority support</li>
           </ul>
           <a class="subscribe-btn-modal premium-btn">⚡ Subscribe Now</a>
         </div>
@@ -172,6 +174,7 @@
   </div>
 
   <script>
+    // Host File Modal
     function openHostModal() {
       document.getElementById('hostModal').style.display = 'flex';
     }
@@ -180,6 +183,7 @@
       document.getElementById('hostModal').style.display = 'none';
     }
 
+    // Plan Modal
     function openPlanModal() {
       document.getElementById('planModal').style.display = 'flex';
     }
@@ -188,6 +192,7 @@
       document.getElementById('planModal').style.display = 'none';
     }
 
+    // Close modals when clicking outside
     window.onclick = function(event) {
       const hostModal = document.getElementById('hostModal');
       const planModal = document.getElementById('planModal');
@@ -200,6 +205,7 @@
       }
     }
 
+    // File input change handler
     document.getElementById('fileInput').addEventListener('change', function(e) {
       if (e.target.files.length > 0) {
         const fileName = e.target.files[0].name;

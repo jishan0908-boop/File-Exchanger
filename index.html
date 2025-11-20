@@ -16,13 +16,13 @@
       <p>user info</p>
     </div>
     <div class="action-section">
-      <button class="subscribe-btn" onclick="openPlanModal()">Buy Subscription</button>
+      <button class="subscribe-btn" id="buySubscriptionBtn">Buy Subscription</button>
     </div>
   </header>
 
   <span class="button-group">
-    <button class="toggle-btn active" onclick="window.location.href='index.html'" id="btn1"><span class="button-txt">Home</span></button>
-    <button class="toggle-btn" onclick="window.location.href='imp.html'" id="btn2"><span class="button-txt">Next</span></button>
+    <button class="toggle-btn active" id="homeBtn"><span class="button-txt">Home</span></button>
+    <button class="toggle-btn" id="nextBtn"><span class="button-txt">Next</span></button>
   </span>
 
   <div class="search-container">
@@ -33,7 +33,7 @@
       </p>
     </div>
     <span>
-      <input type="text" placeholder="Search here..." class="search-box" id="searchBox" onkeyup="searchFiles()">
+      <input type="text" placeholder="Search here..." class="search-box" id="searchBox">
     </span>
   </div>
 
@@ -47,7 +47,7 @@
         </div>
       </div>
       <div class="file-meta">
-        <span>👤 Alice Smith</span>
+        <span>👤 Jishan</span>
         <span class="tag">user456</span>
       </div>
       <div class="file-progress">
@@ -79,13 +79,56 @@
       </div>
       <button class="download-btn">⬇️ Download</button>
     </div>
+
+    <div class="file-card" data-filename="deep learning materials">
+      <div class="file-header">
+        <span class="file-icon">📁</span>
+        <div>
+          <h3>Deep Learning Materials</h3>
+          <p>1 GB</p>
+        </div>
+      </div>
+      <div class="file-meta">
+        <span>👤 Aryan</span>
+        <span class="tag">user10003</span>
+      </div>
+      <div class="file-progress">
+        <span>⏱️ 21h 00m</span>
+        <div class="progress-bar">
+          <div class="progress" style="width:70%;"></div>
+        </div>
+      </div>
+      <button class="download-btn">⬇️ Download</button>
+    </div>
+
+    <div class="file-card" data-filename="networking materials">
+      <div class="file-header">
+        <span class="file-icon">📁</span>
+        <div>
+          <h3>Networking Materials</h3>
+          <p>1 GB</p>
+        </div>
+      </div>
+      <div class="file-meta">
+        <span>👤 Mayank</span>
+        <span class="tag">user10003</span>
+      </div>
+      <div class="file-progress">
+        <span>⏱️ 21h 00m</span>
+        <div class="progress-bar">
+          <div class="progress" style="width:70%;"></div>
+        </div>
+      </div>
+      <button class="download-btn">⬇️ Download</button>
+    </div>
   </div>
 
+  <!-- Plan Modal -->
   <div class="modal" id="planModal">
     <div class="modal-content">
       <div class="modal-header">
         <h2>Choose Your Plan</h2>
-        <span class="close" onclick="closePlanModal()">&times;</span>
+        <span class="close" id="closePlanModal">&times;</span>
       </div>
       <p>Extend your hosting time limits and unlock premium features</p>
 
@@ -95,24 +138,24 @@
           <p>Perfect for casual sharing</p>
           <h2>$0<span>/month</span></h2>
           <ul>
-            <li>24-hour hosting limit</li>
-            <li>Up to 5 active files</li>
-            <li>Basic download tracking</li>
-            <li>1 GB max file size</li>
+            <li>  24-hour hosting limit</li>
+            <li>  Up to 5 active files</li>
+            <li>  Basic download tracking</li>
+            <li>  1 GB max file size</li>
           </ul>
           <a class="subscribe-btn-modal current">Current Plan</a>
         </div>
 
         <div class="plan premium">
-          <h3>Premium Plan</h3>
+          <h3>👑 Premium Plan</h3>
           <p>For power users</p>
           <h2>$9.99<span>/month</span></h2>
           <ul>
-            <li>7-day hosting limit</li>
-            <li>Unlimited active files</li>
-            <li>Advanced analytics</li>
-            <li>10 GB max file size</li>
-            <li>Priority support</li>
+            <li>  7-day hosting limit</li>
+            <li>  Unlimited active files</li>
+            <li>  Advanced analytics</li>
+            <li>  10 GB max file size</li>
+            <li>  Priority support</li>
           </ul>
           <a class="subscribe-btn-modal premium-btn">⚡ Subscribe Now</a>
         </div>
@@ -120,35 +163,6 @@
     </div>
   </div>
 
-  <script>
-    function searchFiles() {
-      const searchTerm = document.getElementById('searchBox').value.toLowerCase();
-      const fileCards = document.querySelectorAll('.file-card');
-      
-      fileCards.forEach(card => {
-        const fileName = card.getAttribute('data-filename').toLowerCase();
-        if (fileName.includes(searchTerm)) {
-          card.style.display = 'block';
-        } else {
-          card.style.display = 'none';
-        }
-      });
-    }
-
-    function openPlanModal() {
-      document.getElementById('planModal').style.display = 'flex';
-    }
-
-    function closePlanModal() {
-      document.getElementById('planModal').style.display = 'none';
-    }
-
-    window.onclick = function(event) {
-      const modal = document.getElementById('planModal');
-      if (event.target == modal) {
-        modal.style.display = 'none';
-      }
-    }
-  </script>
+  <script src="index.js"></script>
 </body>
 </html>
